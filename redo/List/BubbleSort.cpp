@@ -1,15 +1,19 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-void recursivebubblesort(vector<int>& v , int start , int end){
-        if(start == end){
+void recursivebubblesort(vector<int> &v, int start, int end)
+{
+        if (start == end)
+        {
                 return;
         }
 
         bool sorted = true;
 
-        for(int j = 0; j < end - start ; j++){
-                if(v[j] > v[j + 1]){
+        for (int j = 0; j < end - start; j++)
+        {
+                if (v[j] > v[j + 1])
+                {
                         int temp = v[j + 1];
                         v[j + 1] = v[j];
                         v[j] = temp;
@@ -17,21 +21,26 @@ void recursivebubblesort(vector<int>& v , int start , int end){
                 }
         }
 
-        if(sorted == true){
+        if (sorted == true)
+        {
                 return;
         }
 
         // Is not that right
 
-        recursivebubblesort(v , start + 1 , end);
+        recursivebubblesort(v, start + 1, end);
 }
 
-void bubblesort(vector<int>& v){
+void bubblesort(vector<int> &v)
+{
 
-        for(int i = 0; i < v.size(); i++){
+        for (int i = 0; i < v.size(); i++)
+        {
                 bool sorted = true;
-                for(int j = 0; j < v.size() - i - 1; j++){
-                        if(v[j] > v[j + 1]){
+                for (int j = 0; j < v.size() - i - 1; j++)
+                {
+                        if (v[j] > v[j + 1])
+                        {
                                 int temp = v[j + 1];
                                 v[j + 1] = v[j];
                                 v[j] = temp;
@@ -39,7 +48,8 @@ void bubblesort(vector<int>& v){
                         }
                 }
 
-                if(sorted == true){
+                if (sorted == true)
+                {
                         break;
                 }
         }
@@ -47,13 +57,15 @@ void bubblesort(vector<int>& v){
         return;
 }
 
-int main(){
+int main()
+{
         int n;
         cout << "Enter the number of variables you'd want in your vector: ";
         cin >> n;
         cout << endl;
 
-        if(n <= 0){
+        if (n <= 0)
+        {
                 return 0;
         }
 
@@ -63,29 +75,32 @@ int main(){
 
         vector<int> v;
 
-        while(n--){
+        while (n--)
+        {
                 cout << "Enter the #" << k - n << " element for your vector: ";
                 cin >> m;
                 v.emplace_back(m);
         }
 
-        cout << endl; 
+        cout << endl;
         cout << "The given array is: " << endl;
 
-        for(int x : v){
+        for (int x : v)
+        {
                 cout << x << " ";
         }
 
         cout << endl;
         cout << "--------------------------\n";
 
-        recursivebubblesort(v , 0 , v.size() - 1);
+        recursivebubblesort(v, 0, v.size() - 1);
 
         // bubblesort(v);
 
         cout << "The sorted array is: \n";
-        
-        for(int x : v){
+
+        for (int x : v)
+        {
                 cout << x << " ";
         }
 
